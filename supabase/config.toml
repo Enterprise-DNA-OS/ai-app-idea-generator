@@ -1,0 +1,31 @@
+project_id = "your-supabase-project-id"
+
+[functions.generate_requirements]
+verify_jwt = false
+
+[functions.generate-app-flow]
+verify_jwt = false
+
+[functions.generate-tech-stack]
+verify_jwt = false
+
+[functions.generate-frontend-guidelines]
+verify_jwt = false
+
+[functions.generate-backend-structure]
+verify_jwt = false
+
+[functions.generate-file-structure]
+verify_jwt = false
+
+[functions.generate-implementation-plan]
+verify_jwt = false
+
+[functions.generate-app-outline]
+verify_jwt = false
+
+[functions.generate-app-ideas]
+verify_jwt = false
+
+[functions.generate-title]
+verify_jwt = false

@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0 10.2%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --success: 142.1 76.2% 31.2%;
+    --success-foreground: 210 40% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 254.9 84.4% 59.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 330.9 78.2 58.6;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 42 91.3 54.9;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 201.9 80.1 31.6;
+    --radius: 1rem;
+    /* Enterprise DNA brand colors for HelpGenie widget */
+    --brand-blue: 250 89% 65%;
+    --brand-pink: 330 58% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Glass effects */
+.glass-card {
+  @apply bg-white/50 backdrop-blur-sm border border-purple-100 shadow-lg;
+}
+
+.glass-nav {
+  @apply bg-white/80 backdrop-blur-md border-b border-purple-100;
+}
+
+.glass-input {
+  @apply bg-white/80 border-purple-100 focus:border-purple-300 focus:ring-purple-500;
+}
+
+/* Custom gradients */
+.purple-gradient {
+  @apply bg-gradient-to-r from-purple-600 to-violet-600;
+}
+
+/* Enterprise DNA brand gradient */
+.brand-gradient {
+  @apply bg-gradient-to-r from-[#6654f5] via-[#b84d8f] to-[#f2b347];
+}
+
+.brand-text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#6654f5] via-[#b84d8f] to-[#f2b347];
+}
+
+.soft-gradient {
+  @apply bg-gradient-to-br from-purple-50 to-white;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Custom components */
+.feature-pill {
+  @apply bg-purple-100/50 backdrop-blur-sm px-6 py-3 rounded-full;
+}
+
+.feature-number {
+  @apply text-purple-600 mr-2;
+}
+
+.feature-label {
+  @apply text-gray-700;
+}
+
+/* Progress styling */
+.progress-container {
+  @apply w-full h-2 bg-purple-100 rounded-full overflow-hidden;
+}
+
+.progress-bar {
+  @apply h-full bg-primary rounded-full transition-all duration-300 ease-out;
+}
+
+/* Button variations */
+.primary-button {
+  @apply bg-purple-600 hover:bg-purple-700 text-white px-8 py-6 text-lg rounded-full transition-all duration-300 flex items-center gap-2 shadow-md hover:shadow-lg;
+}
+
+.secondary-button {
+  @apply border-purple-200 hover:bg-purple-50 text-purple-700 px-8 py-6 text-lg rounded-full transition-all duration-300;
+}
+
+/* Card variations */
+.analysis-card {
+  @apply glass-card p-6 rounded-2xl mb-6 transition-all duration-300 hover:shadow-lg;
+}
+
+/* Question card styling */
+.question-option {
+  @apply p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 min-h-[100px] flex items-center justify-center hover:border-primary/50;
+}
+
+.question-option.selected {
+  @apply border-primary bg-primary/5;
+}
+
+/* Transitions */
+.fade-enter {
+  opacity: 0;
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 300ms ease-in;
+}
+
+.fade-exit {
+  opacity: 1;
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms ease-in;
+}
